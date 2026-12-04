@@ -16,10 +16,19 @@ Java 17 · Spring Boot 3.3 (Web, Data JPA, Validation) · H2 database (file) · 
 ## Architecture
 
 ```
-Browser GUI (static/index.html) ─┐
-Postman / curl / Swagger UI ─────┴─► CustomerController ──► CustomerService ──► CustomerRepository ──► H2 database
-                                     InfoController            (validation,          (Spring Data JPA)
-                                     ApiExceptionHandler        business rules)
+            Browser GUI (index.html)   Postman / curl / Swagger UI
+                         \                 /
+                          v               v
+                  CustomerController  /  InfoController      (HTTP layer, JSON, status codes)
+                               |
+                               v
+                        CustomerService                      (business logic, validation, transactions)
+                               |
+                               v
+                       CustomerRepository                    (Spring Data JPA)
+                               |
+                               v
+                         H2 database (file)
 ```
 
 - **Controller** – HTTP layer: maps URLs and methods, returns JSON and status codes.
@@ -161,29 +170,32 @@ curl http://localhost:8080/api/info
 curl http://localhost:8080/api/customers/statistics
 ```
 ```json
-{ "totalCustomers": 4, "contributorStudentId": "PARTNER_STUDENT_ID" }
+{ "totalCustomers": 4, "contributorStudentId": "79789" }
 ```
 
 ## Screenshots
 
-All screenshots are in the [`doc`](doc) directory:
+All screenshots are in the [`doc`](doc) directory.
 
-| File | Shows |
+| Screenshot | Shows |
 |---|---|
-| `doc/01-app-running.png` | Application running locally (GUI) |
-| `doc/02-get-all.png` | GET /api/customers |
-| `doc/03-post.png` | POST – customer created (201) |
-| `doc/04-put.png` | PUT – customer updated (200) |
-| `doc/05-delete.png` | DELETE – customer deleted (204) |
-| `doc/06-filter.png` | GET /api/customers?name=John |
-| `doc/07-error-404.png` | Error response (404 Not Found) |
-| `doc/08-statistics.png` | GET /api/customers/statistics |
-| `doc/09-info.png` | GET /api/info |
-| `doc/10-tests.png` | Automated tests passing |
+| [01-app-running.png](doc/01-app-running.png) | Application running (web GUI) |
+| [02-get-all.png](doc/02-get-all.png) | `GET /api/customers` – 200 |
+| [03-post.png](doc/03-post.png) | `POST /api/customers` – 201 Created |
+| [04-put.png](doc/04-put.png) | `PUT /api/customers/1` – 200 |
+| [05-delete.png](doc/05-delete.png) | `DELETE /api/customers/4` – 204, then 404 |
+| [06-filter.png](doc/06-filter.png) | `GET /api/customers?name=John` – filtering |
+| [07-error-404.png](doc/07-error-404.png) | Error response – 404 Not Found |
+| [08-error-400.png](doc/08-error-400.png) | Error response – 400 Bad Request (validation) |
+| [09-info.png](doc/09-info.png) | `GET /api/info` |
+| [10-statistics.png](doc/10-statistics.png) | `GET /api/customers/statistics` (partner contribution) |
+| [11-tests.png](doc/11-tests.png) | Automated tests – 10 passed |
+
+![Application running](doc/01-app-running.png)
 
 ## Team collaboration
 
 | Contribution | Pull Request |
 |---|---|
-| My partner (student ID PARTNER_STUDENT_ID) implemented `GET /api/customers/statistics` in this repository | PR_LINK_IN_MY_REPO |
+| My partner Ozan Zaloğlu (student ID 79789, [@ozanzaloglu096](https://github.com/ozanzaloglu096)) implemented `GET /api/customers/statistics` in this repository | PR_LINK_IN_MY_REPO |
 | I implemented the equivalent endpoint in my partner's repository | PR_LINK_IN_PARTNER_REPO |
