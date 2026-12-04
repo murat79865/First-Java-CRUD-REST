@@ -197,5 +197,5 @@ All screenshots are in the [`doc`](doc) directory.
 
 | Contribution | Pull Request |
 |---|---|
-| My partner Ozan Zaloğlu (student ID 79789, [@ozanzaloglu096](https://github.com/ozanzaloglu096)) implemented `GET /api/customers/statistics` in this repository | PR_LINK_IN_MY_REPO |
-| I implemented the equivalent endpoint in my partner's repository | PR_LINK_IN_PARTNER_REPO |
+| My partner Ozan Zaloğlu (student ID 79789, [@ozanzaloglu096](https://github.com/ozanzaloglu096)) implemented `GET /api/customers/statistics` in this repository | [murat79865/First-Java-CRUD-REST#1](https://github.com/murat79865/First-Java-CRUD-REST/pull/1) – merged |
+| I (Murat Açıkgöz, 79865) implemented the equivalent `GET /api/customers/statistics` endpoint in my partner's repository | [ozanzaloglu096/First-Java-CRUD-REST#1](https://github.com/ozanzaloglu096/First-Java-CRUD-REST/pull/1) |
